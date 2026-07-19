@@ -1,0 +1,16 @@
+Engage: Campaigns & Conversations
+================================================================================
+
+Engage docs link: Campaigns | Naviga Engage
+
+1. Navigate to Campaigns → Select a campaign (eg: 'Default Campaigns v1' as configured below)
+2. Select → Metered Conversations → Anonymous Metered Paywall Conversation.
+   - Anonymous Metered Paywall Action (action to show registration paywall after metering)
+3. Select → Metered Conversations → Registered Metered Paywall Conversation
+   - Registered Metered Paywall Action (action to show subscription paywall after 4 article page view)
+4. Select → Premium Conversations,
+   - Premium Paywall (REGWALL, HARDWALL) conversations has 2 actions:
+     - REGWALL - Register ONLY Paywall Action
+     - Hardwall - Subscriber Only Paywall Action
+   - REGWALL - Register ONLY Paywall Action (Paywall shown to logged out users on registration locked content)
+   - Hardwall - Subscriber Only Paywall Action (Paywall shown to users without an active subscription for subscriber-only content.)

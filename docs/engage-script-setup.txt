@@ -1,0 +1,49 @@
+Engage Script Setup
+================================================================================
+
+//1. Put Loader URL on the site:
+//https://cdn.q0losid.com/<environment>/<version>/loader.min.js
+
+//2. Put Loader Init script:
+
+MG2Loader.init({
+    plugins: [{
+        name: "FP",
+        initOptions: {
+            version: "<your-version>",
+            environment: "stage"
+        }
+    }, {
+        name: "DL",
+        initOptions: {
+            version: "<your-version>",
+            collectors: ["connext"],
+            tagManager: "GTM",
+            containerId: "<GTM-CONTAINER-ID>"
+        }
+    }, {
+        name: "NXT",
+        initOptions: {
+            attr: "<market-code>",
+            clientCode: "<client-code>",
+            environment: "stage",
+            settingsKey: "<settings-key>",
+            siteCode: "<site-code>",
+            configCode: "<config-code>",
+            debug: true,
+            authSettings: {
+                domain: "<auth0-custom-domain>",
+                client_id: "<auth0-client-id>",
+                redirect_uri: "<https://your-site.com/auth0-redirect/>"
+            },
+            publicEventHandlers: {
+                //3. You can add custom event handlers to publicEventHandlers
+                // All event list:
+                // https://docs.navigaglobal.com/engage/-MGi9-KKLwnWfoD36Ot6/fundamentals/engage-events
+            }
+        }
+    }]
+});
+
+//4. How to configure the buttons:
+// https://docs.navigaglobal.com/engage/-MGi9-KKLwnWfoD36Ot6/getting-started-with-engage/configuring-engage-on-your-website/configuring-the-access-buttons

@@ -1,0 +1,1504 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AdBiddingProvider": {
+            "description": "Supported ad bidding providers.\nNOTE: these are the accepted values for `ads.bidding[].client` page conf.",
+            "enum": [
+                "amazon",
+                "districtm",
+                "ix",
+                "magnite"
+            ],
+            "type": "string"
+        },
+        "AdsConfiguration": {
+            "properties": {
+                "adLightEnabled": {
+                    "type": "boolean"
+                },
+                "ancestry": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "bidding": {
+                    "items": {
+                        "$ref": "#/definitions/IAdBiddingProviderConfig"
+                    },
+                    "type": "array"
+                },
+                "commentAdConfiguration": {
+                    "$ref": "#/definitions/ICommentAdConfiguration",
+                    "description": "Configure how ads appear in comments"
+                },
+                "env": {
+                    "description": "Ad environment: 1 -dev, 2 - stage, 3 - prod",
+                    "type": "string"
+                },
+                "hub": {
+                    "type": "string"
+                },
+                "lazy": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/IAdLazyLoadConf"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ],
+                    "description": "Lazy load settings."
+                },
+                "magniteInArticle": {
+                    "$ref": "#/definitions/IAdMagniteInArticle"
+                },
+                "network": {
+                    "description": "Network key; e.g. 'ccn'; default is 'print'",
+                    "type": "string"
+                },
+                "property": {
+                    "description": "Property; e.g. 'np'",
+                    "type": "string"
+                },
+                "provider": {
+                    "$ref": "#/definitions/IProviderConfig"
+                },
+                "refresh": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/IAdRefreshConf"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ],
+                    "description": "Refresh settings."
+                },
+                "scrollingFollow": {
+                    "$ref": "#/definitions/IScrollingFollow"
+                },
+                "site": {
+                    "description": "Ad site; e.g. 'npo_ind'",
+                    "type": "string"
+                },
+                "spoke": {
+                    "type": "string"
+                },
+                "stickyAd": {
+                    "$ref": "#/definitions/IAdStickyConfiguration",
+                    "description": "Configure the sticky ad"
+                },
+                "topics": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/PageType"
+                },
+                "verifier": {
+                    "$ref": "#/definitions/IProviderConfig"
+                }
+            },
+            "required": [
+                "bidding",
+                "env",
+                "property",
+                "provider",
+                "scrollingFollow",
+                "site",
+                "type",
+                "verifier"
+            ],
+            "type": "object"
+        },
+        "AnalyticsConfiguration": {
+            "properties": {
+                "brand": {
+                    "type": "string"
+                },
+                "debug": {
+                    "type": "string"
+                },
+                "division": {
+                    "type": "string"
+                },
+                "domain": {
+                    "type": "string"
+                },
+                "femVersion": {
+                    "type": "string"
+                },
+                "isDev": {
+                    "type": "boolean"
+                },
+                "platform": {
+                    "type": "string"
+                },
+                "platformVersion": {
+                    "type": "string"
+                },
+                "provider": {
+                    "$ref": "#/definitions/IProviderConfig"
+                },
+                "tags": {
+                    "$ref": "#/definitions/IAnalyticsTagManager"
+                }
+            },
+            "required": [
+                "brand",
+                "domain",
+                "femVersion",
+                "isDev",
+                "platform",
+                "platformVersion",
+                "provider"
+            ],
+            "type": "object"
+        },
+        "IAdBiddingProviderConfig": {
+            "properties": {
+                "account": {
+                    "description": "Primary identifier.",
+                    "type": "string"
+                },
+                "client": {
+                    "$ref": "#/definitions/AdBiddingProvider",
+                    "description": "Name of bidding provider."
+                },
+                "useSandbox": {
+                    "description": "Secondary identifier.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "client"
+            ],
+            "type": "object"
+        },
+        "IAdDesktopStickyConfiguration": {
+            "properties": {
+                "bottom": {
+                    "type": "boolean"
+                },
+                "close": {
+                    "type": "boolean"
+                },
+                "closeTimer": {
+                    "type": "number"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "pageTargeting": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "bottom",
+                "close",
+                "closeTimer",
+                "enabled",
+                "pageTargeting"
+            ],
+            "type": "object"
+        },
+        "IAdLazyLoadConf": {
+            "properties": {
+                "fetchMarginPercent": {
+                    "description": "100 would mean fetch slots within 1 viewport\n500 would mean fetch slots within 5 viewports",
+                    "type": "number"
+                },
+                "mobileScaling": {
+                    "description": "2.0 would mean double the above values on mobile\nwhere viewports are smaller and users scroll faster",
+                    "type": "number"
+                },
+                "renderMarginPercent": {
+                    "description": "100 would mean render slots within 1 viewport\n500 would mean render slots within 5 viewports",
+                    "type": "number"
+                }
+            },
+            "required": [
+                "fetchMarginPercent",
+                "mobileScaling",
+                "renderMarginPercent"
+            ],
+            "type": "object"
+        },
+        "IAdMagniteInArticle": {
+            "properties": {
+                "desktop": {
+                    "type": "boolean"
+                },
+                "mobile": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "desktop",
+                "mobile"
+            ],
+            "type": "object"
+        },
+        "IAdMobileStickyConfiguration": {
+            "properties": {
+                "bottom": {
+                    "type": "boolean"
+                },
+                "close": {
+                    "type": "boolean"
+                },
+                "closeTimer": {
+                    "type": "number"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "pageTargeting": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "bottom",
+                "close",
+                "closeTimer",
+                "enabled",
+                "pageTargeting"
+            ],
+            "type": "object"
+        },
+        "IAdRefreshConf": {
+            "properties": {
+                "max": {
+                    "description": "Maximum number of times ads will be refreshed.",
+                    "type": "number"
+                },
+                "s": {
+                    "description": "Seconds between refreshes.",
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "IAdStickyConfiguration": {
+            "properties": {
+                "desktop": {
+                    "$ref": "#/definitions/IAdDesktopStickyConfiguration"
+                },
+                "mobile": {
+                    "$ref": "#/definitions/IAdMobileStickyConfiguration"
+                }
+            },
+            "required": [
+                "desktop",
+                "mobile"
+            ],
+            "type": "object"
+        },
+        "IAnalyticsTagManager": {
+            "properties": {
+                "comScore": {
+                    "type": "string"
+                },
+                "femUrl": {
+                    "type": "string"
+                },
+                "fullContact": {
+                    "type": "string"
+                },
+                "gtm": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "gtm_params": {
+                    "properties": {
+                        "html": {
+                            "properties": {
+                                "auth": {
+                                    "type": "string"
+                                },
+                                "container_id": {
+                                    "type": "string"
+                                },
+                                "env": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "auth",
+                                "container_id",
+                                "env"
+                            ],
+                            "type": "object"
+                        }
+                    },
+                    "type": "object"
+                },
+                "intentiq": {
+                    "properties": {
+                        "ab_percentage": {
+                            "type": "number"
+                        },
+                        "browser_blackList": {
+                            "type": "string"
+                        },
+                        "partner_id": {
+                            "type": "number"
+                        },
+                        "timeout_in_millis": {
+                            "type": "number"
+                        }
+                    },
+                    "required": [
+                        "partner_id"
+                    ],
+                    "type": "object"
+                },
+                "live_ramp": {
+                    "type": "string"
+                },
+                "optable": {
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "slug": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "enabled",
+                        "slug"
+                    ],
+                    "type": "object"
+                },
+                "permutive": {
+                    "properties": {
+                        "namespace": {
+                            "type": "string"
+                        },
+                        "organization_id": {
+                            "type": "string"
+                        },
+                        "workspace_api_key": {
+                            "type": "string"
+                        },
+                        "workspace_id": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "namespace",
+                        "organization_id",
+                        "workspace_api_key",
+                        "workspace_id"
+                    ],
+                    "type": "object"
+                }
+            },
+            "required": [
+                "gtm"
+            ],
+            "type": "object"
+        },
+        "IAuthor": {
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "wire": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "type": "object"
+        },
+        "ICategories": {
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": "number"
+                },
+                "specificCategories": {
+                    "items": {
+                        "$ref": "#/definitions/ISpecificCategories"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "name",
+                "score"
+            ],
+            "type": "object"
+        },
+        "ICommentAdConfiguration": {
+            "properties": {
+                "firstPromoPosition": {
+                    "type": "string"
+                },
+                "promoInterval": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "firstPromoPosition",
+                "promoInterval"
+            ],
+            "type": "object"
+        },
+        "IDate": {
+            "properties": {
+                "mod": {
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "mod_timestamp": {
+                    "type": "number"
+                },
+                "pub": {
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "pub_timestamp": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "IDrivingConfiguration": {
+            "properties": {
+                "bodyType": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "carMake": {
+                    "type": "string"
+                },
+                "carModel": {
+                    "type": "string"
+                },
+                "lang": {
+                    "type": "string"
+                },
+                "modelYears": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "specialSection": {
+                    "items": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "type": "array"
+                },
+                "vehicleType": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "type": "object"
+        },
+        "IEntities": {
+            "properties": {
+                "entityID": {
+                    "type": "number"
+                },
+                "rank": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": "number"
+                },
+                "subtype": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "typeID": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "entityID",
+                "rank",
+                "score",
+                "subtype",
+                "token",
+                "type",
+                "typeID"
+            ],
+            "type": "object"
+        },
+        "IExclusiveNewsletterConfig": {
+            "properties": {
+                "listId": {
+                    "type": "string"
+                },
+                "resId": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "listId",
+                "resId"
+            ],
+            "type": "object"
+        },
+        "IGnsOptionsConfig": {
+            "properties": {
+                "offerId": {
+                    "type": "string"
+                },
+                "templateId": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "offerId",
+                "templateId"
+            ],
+            "type": "object"
+        },
+        "IIdentityAuth0Config": {
+            "properties": {
+                "clientId": {
+                    "type": "string"
+                },
+                "domain": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "clientId",
+                "domain"
+            ],
+            "type": "object"
+        },
+        "IIdentityLinkConfig": {
+            "properties": {
+                "a_title": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IIdentityLinksConfig": {
+            "properties": {
+                "contact_us": {
+                    "$ref": "#/definitions/IIdentityLinkConfig"
+                },
+                "copyright": {
+                    "$ref": "#/definitions/IIdentityLinkConfig"
+                },
+                "privacy_updated": {
+                    "$ref": "#/definitions/IIdentityLinkConfig"
+                },
+                "site_map": {
+                    "$ref": "#/definitions/IIdentityLinkConfig"
+                },
+                "terms": {
+                    "$ref": "#/definitions/IIdentityLinkConfig"
+                }
+            },
+            "type": "object"
+        },
+        "IIdentityLoginRadiusConfig": {
+            "properties": {
+                "apiKey": {
+                    "type": "string"
+                },
+                "appName": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IIdentityLogoConfig": {
+            "properties": {
+                "default": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IIdentityNavigaConfig": {
+            "properties": {
+                "debug": {
+                    "type": "boolean"
+                },
+                "engage": {
+                    "$ref": "#/definitions/IIdentityNavigaEngageConfig"
+                },
+                "environment": {
+                    "type": "string"
+                },
+                "fingerprint": {
+                    "$ref": "#/definitions/IIdentityNavigaFingerprint"
+                },
+                "g2Insights": {
+                    "$ref": "#/definitions/IIdentityNavigaG2Insights"
+                }
+            },
+            "required": [
+                "debug",
+                "engage",
+                "environment",
+                "fingerprint",
+                "g2Insights"
+            ],
+            "type": "object"
+        },
+        "IIdentityNavigaEngageConfig": {
+            "properties": {
+                "clientCode": {
+                    "type": "string"
+                },
+                "configCode": {
+                    "type": "string"
+                },
+                "siteCode": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "clientCode",
+                "configCode",
+                "siteCode"
+            ],
+            "type": "object"
+        },
+        "IIdentityNavigaFingerprint": {
+            "properties": {
+                "version": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "version"
+            ],
+            "type": "object"
+        },
+        "IIdentityNavigaG2Insights": {
+            "properties": {
+                "collectors": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "containerId": {
+                    "type": "string"
+                },
+                "tagManager": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "collectors",
+                "containerId",
+                "tagManager",
+                "version"
+            ],
+            "type": "object"
+        },
+        "IIdentityProviderConfig": {
+            "properties": {
+                "account": {
+                    "description": "Primary identifier.",
+                    "type": "string"
+                },
+                "application": {
+                    "type": "string"
+                },
+                "client": {
+                    "description": "Secondary identifier.",
+                    "type": "string"
+                },
+                "loginradius": {
+                    "$ref": "#/definitions/IIdentityLoginRadiusConfig"
+                },
+                "page": {
+                    "$ref": "#/definitions/IPageConfiguration"
+                },
+                "showPasswordPolicy": {
+                    "type": "boolean"
+                },
+                "useSandbox": {
+                    "description": "Secondary identifier.",
+                    "type": "boolean"
+                },
+                "vendor": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IKeyTopics": {
+            "properties": {
+                "score": {
+                    "type": "number"
+                },
+                "text": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "score",
+                "text"
+            ],
+            "type": "object"
+        },
+        "IKlangooNLPConfig": {
+            "description": "NLP from Kalngoo",
+            "properties": {
+                "categories": {
+                    "items": {
+                        "$ref": "#/definitions/ICategories"
+                    },
+                    "type": "array"
+                },
+                "created": {
+                    "type": "string"
+                },
+                "entities": {
+                    "items": {
+                        "$ref": "#/definitions/IEntities"
+                    },
+                    "type": "array"
+                },
+                "keyTopics": {
+                    "items": {
+                        "$ref": "#/definitions/IKeyTopics"
+                    },
+                    "type": "array"
+                },
+                "negativeKeywords": {
+                    "items": {
+                        "$ref": "#/definitions/IKlangooNegativeKeywords"
+                    },
+                    "type": "array"
+                },
+                "properties": {
+                    "additionalProperties": true,
+                    "properties": {},
+                    "type": "object"
+                },
+                "sensitiveContent": {
+                    "$ref": "#/definitions/IKlangooSensitive"
+                },
+                "summary": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "created",
+                "properties",
+                "summary"
+            ],
+            "type": "object"
+        },
+        "IKlangooNegativeKeywords": {
+            "properties": {
+                "brand": {
+                    "type": "string"
+                },
+                "broadMatch": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "phraseMatch": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "brand"
+            ],
+            "type": "object"
+        },
+        "IKlangooSensitive": {
+            "properties": {
+                "brands": {
+                    "items": {
+                        "properties": {
+                            "token": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "token"
+                        ],
+                        "type": "object"
+                    },
+                    "type": "array"
+                },
+                "categories": {
+                    "items": {
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "name"
+                        ],
+                        "type": "object"
+                    },
+                    "type": "array"
+                }
+            },
+            "type": "object"
+        },
+        "IMain": {
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "type": "object"
+        },
+        "IMicrosoftLoginConfig": {
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "type": "object"
+        },
+        "IPageAgeGateConfiguration": {
+            "properties": {
+                "delayMs": {
+                    "type": "number"
+                },
+                "enabled": {
+                    "type": "boolean"
+                }
+            },
+            "type": "object"
+        },
+        "IPageConfiguration": {
+            "properties": {
+                "abTest": {},
+                "advertorial": {
+                    "type": "string"
+                },
+                "ageGate": {
+                    "$ref": "#/definitions/IPageAgeGateConfiguration"
+                },
+                "ancestry": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "articleId": {
+                    "type": "string"
+                },
+                "authors": {
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/definitions/IAuthor"
+                            },
+                            {
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    "type": "array"
+                },
+                "captureUrlParams": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "charCount": {
+                    "type": "number"
+                },
+                "clientId": {
+                    "type": "string"
+                },
+                "date": {
+                    "$ref": "#/definitions/IDate"
+                },
+                "dist": {
+                    "type": "string"
+                },
+                "drivingTaxonomy": {
+                    "$ref": "#/definitions/IDrivingConfiguration"
+                },
+                "error": {
+                    "type": "number"
+                },
+                "excerpt": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "globalSlug": {
+                    "type": "string"
+                },
+                "isOrigin": {
+                    "type": "boolean"
+                },
+                "isPaywallWhitelisted": {
+                    "type": "boolean"
+                },
+                "isPremium": {
+                    "type": "boolean"
+                },
+                "isRecommendationEnabled": {
+                    "type": "boolean"
+                },
+                "isRegistration": {
+                    "type": "boolean"
+                },
+                "isWelcomeToMyTopicsModalEnabled": {
+                    "type": "boolean"
+                },
+                "klangoo": {
+                    "$ref": "#/definitions/IKlangooNLPConfig"
+                },
+                "originId": {
+                    "type": "string"
+                },
+                "otherAncestry": {
+                    "items": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "type": "array"
+                },
+                "paywall": {
+                    "type": "string"
+                },
+                "projectType": {
+                    "type": "string"
+                },
+                "responseStatus": {
+                    "type": "number"
+                },
+                "secondary_categories": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "siteName": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                },
+                "sponsor": {
+                    "type": "string"
+                },
+                "tags": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "title": {
+                    "$ref": "#/definitions/ITitle"
+                },
+                "type": {
+                    "$ref": "#/definitions/PageType"
+                },
+                "video": {
+                    "$ref": "#/definitions/IVideo"
+                },
+                "wc": {
+                    "type": "number"
+                },
+                "wireId": {
+                    "type": "string"
+                },
+                "wpLegacyId": {
+                    "type": "string"
+                },
+                "writers": {
+                    "$ref": "#/definitions/IWriter"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "type": "object"
+        },
+        "IProviderConfig": {
+            "description": "Base for provider configuration (supplied via page data).\n- Don't aim for 1:1 naming of vendor properties, but equivalents.\n- Extend as needed for additional properties as required by a provider.",
+            "properties": {
+                "account": {
+                    "description": "Primary identifier.",
+                    "type": "string"
+                },
+                "client": {
+                    "description": "Secondary identifier.",
+                    "type": "string"
+                },
+                "useSandbox": {
+                    "description": "Secondary identifier.",
+                    "type": "boolean"
+                }
+            },
+            "type": "object"
+        },
+        "IScrollingFollow": {
+            "properties": {
+                "disabledPlacements": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "extraHeight": {
+                    "type": "number"
+                },
+                "headerUpdateInterval": {
+                    "type": "number"
+                }
+            },
+            "required": [
+                "disabledPlacements",
+                "enabled",
+                "extraHeight",
+                "headerUpdateInterval"
+            ],
+            "type": "object"
+        },
+        "ISophiPaywallOffer": {
+            "properties": {
+                "offerId": {
+                    "type": "string"
+                },
+                "templateId": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "offerId",
+                "templateId"
+            ],
+            "type": "object"
+        },
+        "ISpecificCategories": {
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": "number"
+                }
+            },
+            "required": [
+                "name",
+                "score"
+            ],
+            "type": "object"
+        },
+        "ISubscriberProviderConfig": {
+            "properties": {
+                "account": {
+                    "description": "Primary identifier.",
+                    "type": "string"
+                },
+                "activateTermId": {
+                    "description": "Activate print subscription term id",
+                    "type": "string"
+                },
+                "application": {
+                    "type": "string"
+                },
+                "client": {
+                    "description": "Secondary identifier.",
+                    "type": "string"
+                },
+                "loginradius": {
+                    "$ref": "#/definitions/IIdentityLoginRadiusConfig"
+                },
+                "page": {
+                    "$ref": "#/definitions/IPageConfiguration"
+                },
+                "registrantResId": {
+                    "description": "The basic digital access term resource id",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "registrantTermId": {
+                    "description": "For One Digital properties, the basic digital access term provided to all registrants.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "resIds": {
+                    "description": "Whitelist of subscription ids that determine if a user is a subscriber.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "showPasswordPolicy": {
+                    "type": "boolean"
+                },
+                "useSandbox": {
+                    "description": "Secondary identifier.",
+                    "type": "boolean"
+                },
+                "vendor": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ITitle": {
+            "properties": {
+                "alt": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "main": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IVideo": {
+            "properties": {
+                "ids": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "inPage": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "ids",
+                "inPage"
+            ],
+            "type": "object"
+        },
+        "IWriter": {
+            "description": "writers node under page, newer format for authors, it should\nreplace authors when all sites have latest, same FEM version",
+            "properties": {
+                "byline": {
+                    "type": "string"
+                },
+                "main": {
+                    "items": {
+                        "$ref": "#/definitions/IMain"
+                    },
+                    "type": "array"
+                },
+                "wire": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "main"
+            ],
+            "type": "object"
+        },
+        "IdentityConfiguration": {
+            "properties": {
+                "auth0": {
+                    "$ref": "#/definitions/IIdentityAuth0Config"
+                },
+                "exclusiveNewsletter": {
+                    "$ref": "#/definitions/IExclusiveNewsletterConfig"
+                },
+                "gnsOptions": {
+                    "$ref": "#/definitions/IGnsOptionsConfig"
+                },
+                "links": {
+                    "$ref": "#/definitions/IIdentityLinksConfig"
+                },
+                "logo": {
+                    "$ref": "#/definitions/IIdentityLogoConfig"
+                },
+                "microsoftLogin": {
+                    "$ref": "#/definitions/IMicrosoftLoginConfig"
+                },
+                "naviga": {
+                    "$ref": "#/definitions/IIdentityNavigaConfig"
+                },
+                "property": {
+                    "type": "string"
+                },
+                "showNewsletterOptIn": {
+                    "type": "boolean"
+                },
+                "showOnboardPages": {
+                    "type": "boolean"
+                },
+                "showPasswordPolicy": {
+                    "type": "boolean"
+                },
+                "sophiPaywallOffer": {
+                    "$ref": "#/definitions/ISophiPaywallOffer"
+                },
+                "sso": {
+                    "$ref": "#/definitions/IIdentityProviderConfig"
+                },
+                "subscriber": {
+                    "$ref": "#/definitions/ISubscriberProviderConfig"
+                },
+                "useSophiDecision": {
+                    "type": "boolean"
+                }
+            },
+            "type": "object"
+        },
+        "PageConfiguration": {
+            "properties": {
+                "abTest": {},
+                "advertorial": {
+                    "type": "string"
+                },
+                "ageGate": {
+                    "$ref": "#/definitions/IPageAgeGateConfiguration"
+                },
+                "ancestry": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "articleId": {
+                    "type": "string"
+                },
+                "authors": {
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/definitions/IAuthor"
+                            },
+                            {
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    "type": "array"
+                },
+                "captureUrlParams": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "charCount": {
+                    "type": "number"
+                },
+                "clientId": {
+                    "type": "string"
+                },
+                "date": {
+                    "$ref": "#/definitions/IDate"
+                },
+                "dist": {
+                    "type": "string"
+                },
+                "drivingTaxonomy": {
+                    "$ref": "#/definitions/IDrivingConfiguration"
+                },
+                "error": {
+                    "type": "number"
+                },
+                "excerpt": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "hub": {
+                    "type": "string"
+                },
+                "isOrigin": {
+                    "type": "boolean"
+                },
+                "isPaywallWhitelisted": {
+                    "type": "boolean"
+                },
+                "isPremium": {
+                    "type": "boolean"
+                },
+                "isRecommendationEnabled": {
+                    "type": "boolean"
+                },
+                "isRegistration": {
+                    "type": "boolean"
+                },
+                "isWelcomeToMyTopicsModalEnabled": {
+                    "type": "boolean"
+                },
+                "klangoo": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/IKlangooNLPConfig"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "originId": {
+                    "type": "string"
+                },
+                "otherAncestry": {
+                    "items": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "type": "array"
+                },
+                "paywall": {
+                    "type": "string"
+                },
+                "siteName": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                },
+                "spoke": {
+                    "type": "string"
+                },
+                "sponsor": {
+                    "type": "string"
+                },
+                "tags": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "title": {
+                    "$ref": "#/definitions/ITitle"
+                },
+                "topics": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/PageType"
+                },
+                "video": {
+                    "$ref": "#/definitions/IVideo"
+                },
+                "wc": {
+                    "type": "number"
+                },
+                "wireId": {
+                    "type": "string"
+                },
+                "wpLegacyId": {
+                    "type": "string"
+                },
+                "writers": {
+                    "$ref": "#/definitions/IWriter"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "type": "object"
+        },
+        "PageType": {
+            "enum": [
+                "author",
+                "category",
+                "error",
+                "index",
+                "one-digital",
+                "page",
+                "register",
+                "search",
+                "sign-in",
+                "story",
+                "subscribe",
+                "tag",
+                "verify-passwordless",
+                "verify-passwordless-error"
+            ],
+            "type": "string"
+        }
+    },
+    "properties": {
+        "ads": {
+            "$ref": "#/definitions/AdsConfiguration"
+        },
+        "analytics": {
+            "$ref": "#/definitions/AnalyticsConfiguration"
+        },
+        "identity": {
+            "$ref": "#/definitions/IdentityConfiguration"
+        },
+        "page": {
+            "$ref": "#/definitions/PageConfiguration"
+        }
+    },
+    "type": "object"
+}
+

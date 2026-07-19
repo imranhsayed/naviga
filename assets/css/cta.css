@@ -1,0 +1,68 @@
+/**
+ * Naviga CTA visibility.
+ *
+ * All four links are present in the DOM. The Loader's head pre-paint script
+ * stamps `naviga-state--anonymous` or `naviga-state--registered` on <html>
+ * before first paint; Engage's event handlers refine to `--subscribed` later.
+ * Selectors are unanchored so they match whether the class is on <html>,
+ * <body>, or any other ancestor.
+ */
+
+.naviga-cta {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	font-family: system-ui, -apple-system, sans-serif;
+}
+
+.naviga-cta__link {
+	display: none;
+	padding: 0.4rem 0.9rem;
+	border-radius: 3px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+	line-height: 1;
+}
+
+.naviga-cta__link--signin,
+.naviga-cta__link--account,
+.naviga-cta__link--signout {
+	color: #111;
+	background: transparent;
+	border: 1px solid #111;
+}
+
+.naviga-cta__link--signin:hover,
+.naviga-cta__link--account:hover,
+.naviga-cta__link--signout:hover {
+	background: #111;
+	color: #fff;
+}
+
+.naviga-cta__link--subscribe {
+	background: #c8102e;
+	color: #fff;
+	border: 1px solid #c8102e;
+}
+
+.naviga-cta__link--subscribe:hover {
+	background: #a00d25;
+	border-color: #a00d25;
+}
+
+.naviga-state--anonymous .naviga-cta__link--signin,
+.naviga-state--anonymous .naviga-cta__link--subscribe {
+	display: inline-block;
+}
+
+.naviga-state--registered .naviga-cta__link--subscribe,
+.naviga-state--registered .naviga-cta__link--account,
+.naviga-state--registered .naviga-cta__link--signout {
+	display: inline-block;
+}
+
+.naviga-state--subscribed .naviga-cta__link--account,
+.naviga-state--subscribed .naviga-cta__link--signout {
+	display: inline-block;
+}
