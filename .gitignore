@@ -1,0 +1,90 @@
+# Cursor
+.cursor
+
+# Claude Code
+.claude
+CLAUDE.md
+prompt.md
+
+# Git worktrees
+.worktrees
+
+# Credentials/Authentication
+auth.json
+
+# Dependencies
+## Avoid any node_modules folders anywhere in the repo; see see https://docs.wpvip.com/how-tos/manage-dependencies/#version-management
+node_modules
+
+# Uploads directory
+/uploads/
+
+# Leftover core/plugin upgrade files
+/upgrade/
+
+# mu-plugins; these are managed at the platform-level
+/mu-plugins/
+
+# drop-ins; these are managed at the platform-level
+/object-cache.php
+/db.php
+
+# Ignore temporary OS files
+.DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+.idea
+.claude
+ehthumbs.db
+Thumbs.db
+
+# Ignore backup and temporary files
+*.bak
+*.orig
+*.swp
+*~
+*.tmp
+.backup
+.backup-*
+
+# Local PHPCS configuration files
+.phpcs.xml
+phpcs.xml
+
+# Composer (repo root and plugin-level vendor dirs)
+/vendor/
+debug.log
+/node_modules/
+
+## Ignore all plugins except wp-component-viewer
+plugins/*
+!plugins/wp-component-viewer
+
+## Ignore build related files.
+build/
+node_modules/
+
+# Ignore editor config
+.idea/
+.vscode/
+.cursor/
+
+# Other files and folders
+*.map
+
+# PHPUnit (generated files)
+.phpunit.result.cache
+phpunit.xml
+phpstan-baseline.neon
+
+# Playwright / E2E tests
+.features-gen/
+test-results/
+playwright-report/
+tests/e2e/reports/
+tests/e2e/steps/js
+tests/e2e/.env
+
+# Jest  coverage directory
+coverage/
